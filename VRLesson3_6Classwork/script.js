@@ -11,6 +11,8 @@ window.addEventListener("DOMContentLoaded",function() {
     Challenge 1
     Add an eventlistener that associates user pressing the keys with the following actions.
     1) Rotate the gem in the positively on the z-axis
+   
+    console.log(e.key)
     2) Rotate the gem in the negatively on the z-axis
     3) Rotate the gem in the positively on the x-axis
     4) Rotate the gem in the negatively on the x-axis
@@ -18,8 +20,34 @@ window.addEventListener("DOMContentLoaded",function() {
     6) Rotate the gem in the negatively on the y-axis
     Note: Copy and paste!
   */
-
+     window.addEventListener("keydown",function(e){
+      console.log(e.key)
+      let x = camera.object3D.position.x;
+      let z = camera.object3D.position.z;
+      if(e.key == "1"){
+        gem.object3D.rotation.z += 1;
+      }
+      if(e.key == "2"){
+        gem.object3D.rotation.z -= 1;
+      }
+      if(e.key == "3"){
+        gem.object3D.rotation.x += 1;
+      }
+      if(e.key == "4"){
+        gem.object3D.rotation.x -= 1;
+      }
+      if(e.key == "5"){
+        gem.object3D.rotation.y += 1;
+      }
+      if(e.key == "6"){
+        gem.object3D.rotation.y -= 1;
+      }
+    });
+    
   /*  Challenge 2
      When the user clicks in the window, resets the gem rotation to (0,0,0)
   */ 
-})
+  window.addEventListener("click",function(e){
+    gem.object3D.rotation.set(0,0,0);
+  });
+});
